@@ -10,7 +10,7 @@ const askingPrice = new Intl.NumberFormat('en-US', {
 }).format(Number(DOMAIN_OFFER.price));
 ---
 
-<section id="acquire" class="max-w-screen-xl mx-auto px-6 py-20">
+<section id="acquire" class="max-w-screen-xl mx-auto px-6 py-20 reveal">
   <div class="max-w-3xl mx-auto">
     <div class="text-center mb-10">
       <div class="section-label">SEO-SUPERIOR PREMIUM DOMAIN</div>
@@ -18,61 +18,158 @@ const askingPrice = new Intl.NumberFormat('en-US', {
         Own the most searchable name in Brazilian sugar waxing.
       </h2>
       <p class="mt-4 text-gray-600 max-w-md mx-auto">
-        {SITE.domain} is a high-value, keyword-rich asset. Serious inquiries only — we respond promptly to qualified
-        buyers.
+        {SITE.domain} is a high-value, keyword-rich asset at <strong>{askingPrice}</strong>. Serious inquiries only — we respond within 24 hours.
       </p>
+      <div class="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-gray-600" role="list" aria-label="Trust signals">
+        <span role="listitem" class="inline-flex items-center gap-x-1.5"><Icon name="check-circle" class="w-4 h-4 text-emerald-600" /> Escrow.com protection</span>
+        <span role="listitem" class="inline-flex items-center gap-x-1.5"><Icon name="check-circle" class="w-4 h-4 text-emerald-600" /> SSL-secured transaction</span>
+        <span role="listitem" class="inline-flex items-center gap-x-1.5"><Icon name="check-circle" class="w-4 h-4 text-emerald-600" /> 24–72h transfer</span>
+      </div>
     </div>
 
-    <div class="bg-white border border-border rounded-3xl p-9 md:p-12 text-center">
+    <div class="bg-white border border-border rounded-3xl p-7 md:p-12 text-center shadow-sm">
       <div class="mx-auto w-14 h-14 bg-cream rounded-2xl flex items-center justify-center mb-6">
         <Icon name="handshake" class="w-8 h-8 text-rose" />
       </div>
 
       <p class="text-sm uppercase tracking-[2px] text-gray-500 font-semibold">Asking price</p>
       <p class="mt-2 text-4xl md:text-5xl font-semibold tracking-tight text-rose-dark">{askingPrice}</p>
-      <p class="mt-2 text-sm text-gray-500">USD · Offers considered</p>
+      <p class="mt-2 text-sm text-gray-500">USD · Offers considered · Escrow included</p>
 
-      <p class="text-gray-600 mt-8 mb-8">
-        To inquire about acquiring <strong>{SITE.domain}</strong>, contact us directly. All inquiries are handled with
-        strict confidentiality.
+      <!-- Tiered CTAs -->
+      <div class="mt-8 grid sm:grid-cols-3 gap-3" role="group" aria-label="Purchase options">
+        <button type="button" data-offer-type="buy-now" class="offer-type-btn px-4 btn-touch font-bold rounded-2xl bg-rose-dark text-white border-2 border-rose-dark" aria-pressed="true">Buy Now<br /><span class="text-sm font-medium">{askingPrice}</span></button>
+        <button type="button" data-offer-type="offer" class="offer-type-btn px-4 btn-touch font-semibold rounded-2xl border-2 border-border hover:border-rose" aria-pressed="false">Make an Offer<br /><span class="text-sm font-normal text-gray-500">Name your price</span></button>
+        <button type="button" data-offer-type="agent" class="offer-type-btn px-4 btn-touch font-semibold rounded-2xl border-2 border-border hover:border-rose" aria-pressed="false">Contact Agent<br /><span class="text-sm font-normal text-gray-500">Questions first</span></button>
+      </div>
+
+      <form id="offer-form" class="mt-6 text-left" novalidate>
+        <input type="text" name="website" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div class="grid sm:grid-cols-2 gap-4">
+          <label class="block">
+            <span class="text-sm font-semibold">Name *</span>
+            <input name="name" required minlength="2" maxlength="120" autocomplete="name" placeholder="Jane Doe" class="mt-1 w-full min-h-[48px] rounded-2xl border border-border bg-cream px-4 text-base" />
+          </label>
+          <label class="block">
+            <span class="text-sm font-semibold">Email *</span>
+            <input name="email" type="email" required autocomplete="email" placeholder="you@company.com" class="mt-1 w-full min-h-[48px] rounded-2xl border border-border bg-cream px-4 text-base" />
+          </label>
+        </div>
+        <label class="block mt-4">
+          <span class="text-sm font-semibold">Offer amount (USD) *</span>
+          <input name="amount" type="number" min="100" step="1" value="4995" required inputmode="numeric" class="mt-1 w-full min-h-[48px] rounded-2xl border border-border bg-cream px-4 text-base" />
+        </label>
+        <label class="block mt-4">
+          <span class="text-sm font-semibold">Message *</span>
+          <textarea name="message" required minlength="5" maxlength="2000" rows="3" placeholder="I'm interested in acquiring sugarwaxbrazilian.com. Please share escrow + transfer next steps." class="mt-1 w-full rounded-2xl border border-border bg-cream px-4 py-3 text-base"></textarea>
+        </label>
+        <button
+          type="submit"
+          data-track="cta-form-submit"
+          class="mt-6 inline-flex w-full items-center justify-center gap-x-3 px-10 btn-touch btn-primary font-bold text-lg rounded-3xl shadow-sm"
+        >
+          <span id="offer-submit-label">Buy Now — Secure via Escrow</span>
+          <Icon name="envelope" class="w-5 h-5" />
+        </button>
+        <p id="offer-status" class="mt-4 text-sm text-center min-h-[24px]" role="status" aria-live="polite"></p>
+      </form>
+
+      <p class="mt-4 text-sm text-gray-500">
+        Prefer email?
+        <a href={ACQUISITION_MAILTO} data-track="cta-mailto-fallback" class="text-rose hover:underline font-medium break-all">{SITE.email}</a>
       </p>
-
-      <a
-        href={ACQUISITION_MAILTO}
-        class="inline-flex items-center justify-center gap-x-3 w-full sm:w-auto px-10 py-4 btn-primary font-semibold text-lg rounded-3xl shadow-sm"
-      >
-        <span>Make an Offer</span>
-        <Icon name="envelope" class="w-5 h-5" />
-      </a>
-
-      <p class="mt-6 text-sm text-gray-500">
-        Or email directly:
-        <a href={`mailto:${SITE.email}`} class="text-rose hover:underline font-medium">{SITE.email}</a>
-      </p>
-
-      <p class="text-center text-xs text-gray-500 mt-4">
-        Your information is confidential. We only respond to serious, qualified buyers.
+      <p class="text-center text-xs text-gray-500 mt-3">
+        Confidential · No spam · Only qualified buyers contacted. Conversion-tracked for quality assurance.
       </p>
     </div>
   </div>
 </section>
 
-<div class="bg-rose-dark py-14 text-white">
+<div class="bg-rose-dark py-14 text-white reveal">
   <div class="max-w-screen-xl mx-auto px-6 text-center">
-    <h3 class="text-3xl md:text-4xl tracking-tighter font-semibold">
+    <p class="text-xs uppercase tracking-[3px] text-white/70 font-bold">1 OF 1 · EXCLUSIVE ASSET</p>
+    <h3 class="mt-2 text-3xl md:text-4xl tracking-tighter font-semibold">
       The window to own {SITE.domain} is open — but it won't stay that way.
     </h3>
     <p class="mt-3 max-w-md mx-auto text-white/90">
       Premium keyword-rich domains in growing beauty categories are acquired quickly by those who recognize their
       long-term value.
     </p>
-
-    <a
-      href={ACQUISITION_MAILTO}
-      class="mt-8 inline-flex items-center gap-x-3 px-10 py-4 bg-white text-rose-dark font-semibold rounded-3xl text-base hover:bg-gray-100 transition-colors"
-    >
-      Start the Conversation
-      <Icon name="arrow-right" class="w-5 h-5" />
-    </a>
+    <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+      <a
+        href="#acquire"
+        data-track="cta-final-buy"
+        class="inline-flex items-center justify-center gap-x-3 px-10 btn-touch bg-white text-rose-dark font-bold rounded-3xl text-base hover:bg-gray-100 transition-colors"
+      >
+        Buy Now — {askingPrice}
+      </a>
+      <a
+        href={ACQUISITION_MAILTO}
+        data-track="cta-final-talk"
+        class="inline-flex items-center justify-center gap-x-3 px-10 btn-touch border border-white/40 text-white font-semibold rounded-3xl text-base hover:bg-white/10 transition-colors"
+      >
+        Talk to an Agent
+      </a>
+    </div>
   </div>
 </div>
+
+<script>
+  const form = document.getElementById('offer-form');
+  const status = document.getElementById('offer-status');
+  const submitLabel = document.getElementById('offer-submit-label');
+  const typeBtns = Array.from(document.querySelectorAll('.offer-type-btn'));
+  let offerType = 'buy-now';
+  const amountInput = form?.querySelector('input[name="amount"]');
+
+  function syncTypeUI() {
+    typeBtns.forEach((b) => {
+      const active = b.getAttribute('data-offer-type') === offerType;
+      b.setAttribute('aria-pressed', String(active));
+      b.classList.toggle('bg-rose-dark', active);
+      b.classList.toggle('text-white', active);
+      b.classList.toggle('border-rose-dark', active);
+    });
+    if (submitLabel) {
+      submitLabel.textContent =
+        offerType === 'buy-now' ? 'Buy Now — Secure via Escrow' : offerType === 'offer' ? 'Submit Offer' : 'Request Agent Call';
+    }
+    if (amountInput) {
+      if (offerType === 'agent') amountInput.removeAttribute('required');
+      else amountInput.setAttribute('required', '');
+    }
+  }
+  typeBtns.forEach((b) =>
+    b.addEventListener('click', () => {
+      offerType = b.getAttribute('data-offer-type') || 'offer';
+      syncTypeUI();
+    }),
+  );
+  syncTypeUI();
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form || !status) return;
+    const data = Object.fromEntries(new FormData(form).entries());
+    status.textContent = 'Sending securely…';
+    try {
+      const res = await fetch('/api/offer', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...data, type: offerType, amount: Number(data.amount) }),
+      });
+      const out = await res.json();
+      if (!res.ok || !out.ok) throw new Error(out.error || 'Submission failed.');
+      try {
+        localStorage.setItem('swb-lead', JSON.stringify({ id: out.id, at: new Date().toISOString() }));
+      } catch (err) {}
+      status.textContent = `Received ✓ (ref ${out.id}). Opening email to finalize via escrow…`;
+      if (window.cfTrack) window.cfTrack('lead', { type: offerType });
+      setTimeout(() => {
+        window.location.href = `mailto:sales@desertrich.com?subject=${encodeURIComponent(`Offer [${out.id}] - sugarwaxbrazilian.com`)}&body=${encodeURIComponent(`Name: ${data.name}\nEmail: ${data.email}\nType: ${offerType}\nAmount: $${data.amount}\n\n${data.message}`)}`;
+      }, 900);
+    } catch (err) {
+      status.textContent = err instanceof Error ? err.message : 'Something went wrong. Please email us directly.';
+    }
+  });
+</script>

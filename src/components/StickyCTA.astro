@@ -1,0 +1,31 @@
+---
+import { ACQUISITION_MAILTO } from '../config/site';
+---
+
+<div id="sticky-cta" class="fixed bottom-0 inset-x-0 z-[60] translate-y-full transition-transform duration-300 lg:hidden">
+  <div class="bg-white/95 backdrop-blur border-t border-border px-4 py-3 flex items-center gap-3">
+    <div class="min-w-0 flex-1">
+      <p class="text-sm font-bold truncate">sugarwaxbrazilian.com</p>
+      <p class="text-xs text-gray-500">$4,995 · Escrow secured</p>
+    </div>
+    <a href="#acquire" data-track="cta-sticky-buy" class="btn-primary px-6 min-h-[48px] inline-flex items-center justify-center font-bold rounded-2xl text-sm">Buy Now</a>
+    <a href={ACQUISITION_MAILTO} data-track="cta-sticky-mail" class="px-4 min-h-[48px] min-w-[48px] inline-flex items-center justify-center rounded-2xl border border-border font-semibold text-sm" aria-label="Email agent">✉</a>
+  </div>
+</div>
+
+<script>
+  const bar = document.getElementById('sticky-cta');
+  const acquire = document.getElementById('acquire');
+  function onScroll() {
+    if (!bar) return;
+    const past = window.scrollY > window.innerHeight * 0.6;
+    let nearAcquire = false;
+    if (acquire) {
+      const r = acquire.getBoundingClientRect();
+      nearAcquire = r.top < window.innerHeight && r.bottom > 0;
+    }
+    bar.classList.toggle('translate-y-full', !past || nearAcquire);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>

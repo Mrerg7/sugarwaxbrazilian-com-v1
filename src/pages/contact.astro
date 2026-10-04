@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Tracking from '../components/Tracking.astro';
+import { SITE, ACQUISITION_MAILTO } from '../config/site';
+---
+
+<BaseLayout
+  title={`Contact Agent — ${SITE.domain} for Sale | ${SITE.brand}`}
+  description={`Contact the agent for ${SITE.domain}. Response within 24 hours with escrow and transfer details. Premium domain for sale for $4,995.`}
+  canonicalPath="/contact/"
+>
+  <Nav />
+  <main id="main-content" class="bg-cream">
+    <div class="max-w-xl mx-auto px-6 py-16">
+      <p class="section-label">CONTACT AGENT</p>
+      <h1 class="mt-2 text-4xl font-semibold tracking-tight">Talk to us about {SITE.domain}</h1>
+      <p class="mt-4 text-gray-600">
+        Response within 24 hours for qualified buyers. See also <a href="/faq/" class="text-rose font-semibold hover:underline">FAQ</a> and
+        <a href="/valuation-guide/" class="text-rose font-semibold hover:underline"> valuation guide</a>.
+      </p>
+      <form id="contact-form" class="mt-8 bg-white border border-border rounded-3xl p-7" novalidate>
+        <div class="grid gap-4">
+          <label class="block"><span class="text-sm font-semibold">Name *</span>
+            <input name="name" required minlength="2" class="mt-1 w-full min-h-[48px] rounded-2xl border border-border bg-cream px-4 text-base" placeholder="Jane Doe" />
+          </label>
+          <label class="block"><span class="text-sm font-semibold">Email *</span>
+            <input name="email" type="email" required class="mt-1 w-full min-h-[48px] rounded-2xl border border-border bg-cream px-4 text-base" placeholder="you@company.com" />
+          </label>
+          <label class="block"><span class="text-sm font-semibold">Message *</span>
+            <textarea name="message" required minlength="5" rows="4" class="mt-1 w-full rounded-2xl border border-border bg-cream px-4 py-3 text-base" placeholder="Timeline, offer range, escrow questions…"></textarea>
+          </label>
+          <button class="min-h-[48px] bg-rose-dark text-white font-bold rounded-2xl" data-track="cta-contact-submit">Send Message</button>
+          <p id="contact-status" class="text-sm text-center" role="status" aria-live="polite"></p>
+          <p class="text-sm text-center text-gray-500">Prefer email? <a class="text-rose font-semibold break-all" href={ACQUISITION_MAILTO}>{SITE.email}</a></p>
+        </div>
+      </form>
+    </div>
+    <Footer />
+  </main>
+  <Tracking />
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('contact-form');
+  const status = document.getElementById('contact-status');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form || !status) return;
+    const data = Object.fromEntries(new FormData(form).entries());
+    status.textContent = 'Sending…';
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...data, type: 'agent', amount: 0 }),
+      });
+      const out = await res.json();
+      if (!res.ok || !out.ok) throw new Error(out.error || 'Failed.');
+      status.textContent = `Received ✓ (ref ${out.id}). We reply within 24 hours.`;
+    } catch (err) {
+      status.textContent = err instanceof Error ? err.message : 'Failed.';
+    }
+  });
+</script>

@@ -1,0 +1,37 @@
+<script>
+  // Scroll reveal: fade-ins (respects prefers-reduced-motion via CSS)
+  const els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            en.target.classList.add('is-visible');
+            io.unobserve(en.target);
+          }
+        });
+      },
+      { threshold: 0.12 },
+    );
+    els.forEach((el) => io.observe(el));
+  } else {
+    els.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  // Lightweight conversion tracking (free plan: CF beacon + local log, no cookies).
+  // Attach data-track="event-name" to any CTA; forms call window.cfTrack directly.
+  window.cfTrack = function (event, data) {
+    try {
+      const payload = { event, ...data, path: location.pathname, at: new Date().toISOString() };
+      const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+      if (navigator.sendBeacon) navigator.sendBeacon('/api/contact', blob);
+      console.debug('[track]', payload);
+    } catch (e) {}
+  };
+  document.querySelectorAll('[data-track]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const name = el.getAttribute('data-track') || 'cta';
+      window.cfTrack(name, { label: el.textContent?.trim().slice(0, 80) });
+    });
+  });
+</script>

@@ -5,8 +5,8 @@ import Icon from './Icon.astro';
 
 <nav id="navbar" class="bg-white border-b border-border sticky top-0 z-50 transition-all duration-300">
   <div class="max-w-screen-xl mx-auto">
-    <div class="px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-3">
-      <a href="/" class="flex min-w-0 items-center gap-x-2 sm:gap-x-3">
+    <div class="px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-3">
+      <a href="/" class="flex min-w-0 items-center gap-x-2 sm:gap-x-3 btn-touch" aria-label="SugarWaxBrazilian.com home">
         <div class="w-10 h-10 shrink-0 bg-rose-dark rounded-2xl flex items-center justify-center shadow-inner">
           <span class="text-white text-sm font-bold tracking-tighter">SWB</span>
         </div>
@@ -14,27 +14,39 @@ import Icon from './Icon.astro';
           <div class="font-semibold text-sm sm:text-xl md:text-2xl tracking-tighter leading-tight truncate sm:whitespace-normal">
             <span>sugarwaxbrazilian</span><span class="text-rose">.com</span>
           </div>
-          <div class="hidden sm:block text-[10px] text-gray-500 -mt-1 tracking-[2px]">PREMIUM DOMAIN</div>
+          <div class="hidden sm:block text-[10px] text-gray-500 -mt-1 tracking-[2px]">PREMIUM DOMAIN · $4,995</div>
         </div>
       </a>
 
-      <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+      <div class="hidden lg:flex items-center gap-x-7 text-sm font-medium">
         <a href="#value" class="nav-link text-gray-700">Why This Domain</a>
-        <a href="#sugaring" class="nav-link text-gray-700">About Sugar Wax Brazilian</a>
         <a href="#market" class="nav-link text-gray-700">Market &amp; Revenue</a>
+        <a href="#faq" class="nav-link text-gray-700">FAQ</a>
+        <a href="/valuation-guide/" class="nav-link text-gray-700">Valuation</a>
         <a href="#acquire" class="nav-link text-gray-700">Inquire</a>
       </div>
 
       <div class="flex shrink-0 items-center gap-x-2 sm:gap-x-3">
+        <button
+          id="theme-toggle"
+          type="button"
+          class="w-12 h-12 inline-flex items-center justify-center rounded-2xl border border-border text-gray-600 hover:text-rose btn-touch"
+          aria-label="Toggle dark mode"
+        >
+          <svg class="w-5 h-5 icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="w-5 h-5 icon-moon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
         <a
           href="#acquire"
-          class="hidden sm:inline-flex items-center px-6 py-2.5 text-sm font-semibold text-rose hover:bg-cream rounded-3xl transition-colors border border-border"
+          data-track="cta-make-offer-nav"
+          class="hidden sm:inline-flex items-center px-6 btn-touch text-sm font-semibold text-rose hover:bg-cream rounded-3xl transition-colors border border-border"
         >
           Make an Offer
         </a>
         <a
           href={ACQUISITION_MAILTO}
-          class="btn-primary px-4 sm:px-7 py-2.5 min-h-11 min-w-11 text-sm font-semibold rounded-3xl shadow-sm inline-flex items-center justify-center gap-x-2"
+          data-track="cta-inquire-nav"
+          class="btn-primary px-4 sm:px-7 btn-touch text-sm font-semibold rounded-3xl shadow-sm inline-flex items-center justify-center gap-x-2"
           aria-label="Inquire about domain acquisition"
         >
           <span class="hidden sm:inline">Inquire Now</span>
@@ -43,7 +55,7 @@ import Icon from './Icon.astro';
 
         <button
           id="mobile-menu-btn"
-          class="md:hidden w-12 h-12 flex items-center justify-center text-gray-600 hover:text-rose active:bg-gray-100 rounded-xl touch-manipulation"
+          class="lg:hidden w-12 h-12 flex items-center justify-center text-gray-600 hover:text-rose active:bg-gray-100 rounded-xl touch-manipulation"
           aria-label="Toggle menu"
           aria-expanded="false"
           aria-controls="mobile-menu"
@@ -55,18 +67,20 @@ import Icon from './Icon.astro';
     </div>
   </div>
 
-  <div id="mobile-menu" class="hidden md:hidden border-t bg-white px-6 py-4">
-    <div class="flex flex-col gap-y-1 text-sm font-medium">
-      <a href="#value" class="py-3 text-gray-700">Why This Domain</a>
-      <a href="#sugaring" class="py-3 text-gray-700">About Sugar Wax Brazilian</a>
-      <a href="#market" class="py-3 text-gray-700">Market &amp; Revenue</a>
-      <a href="#potential" class="py-3 text-gray-700">Use Cases</a>
-      <div class="pt-3 border-t">
+  <div id="mobile-menu" class="hidden lg:hidden border-t bg-white px-6 py-4">
+    <div class="flex flex-col gap-y-1 text-base font-medium">
+      <a href="#value" class="py-3 min-h-[48px] flex items-center text-gray-700">Why This Domain</a>
+      <a href="#market" class="py-3 min-h-[48px] flex items-center text-gray-700">Market &amp; Revenue</a>
+      <a href="#faq" class="py-3 min-h-[48px] flex items-center text-gray-700">FAQ</a>
+      <a href="/valuation-guide/" class="py-3 min-h-[48px] flex items-center text-gray-700">Valuation Guide</a>
+      <a href="#potential" class="py-3 min-h-[48px] flex items-center text-gray-700">Use Cases</a>
+      <div class="pt-3 border-t flex flex-col gap-3">
         <a
           href={ACQUISITION_MAILTO}
-          class="block w-full py-4 text-center text-sm font-semibold bg-rose-dark text-white rounded-3xl"
+          data-track="cta-inquire-mobile"
+          class="flex w-full min-h-[48px] items-center justify-center text-center text-base font-semibold bg-rose-dark text-white rounded-3xl"
         >
-          Inquire to Acquire
+          Inquire to Acquire — $4,995
         </a>
       </div>
     </div>
@@ -79,15 +93,34 @@ import Icon from './Icon.astro';
   const menu = document.getElementById('mobile-menu');
   const iconOpen = btn?.querySelector('.menu-icon-open');
   const iconClose = btn?.querySelector('.menu-icon-close');
+  const themeBtn = document.getElementById('theme-toggle');
 
-  window.addEventListener('scroll', () => {
-    if (!navbar) return;
-    if (window.scrollY > 80) {
-      navbar.classList.add('nav-scrolled', 'bg-white/95', 'backdrop-blur-lg');
-    } else {
-      navbar.classList.remove('nav-scrolled', 'bg-white/95', 'backdrop-blur-lg');
-    }
+  function syncThemeIcon() {
+    const dark = document.documentElement.classList.contains('dark');
+    themeBtn?.querySelector('.icon-sun')?.classList.toggle('hidden', dark);
+    themeBtn?.querySelector('.icon-moon')?.classList.toggle('hidden', !dark);
+  }
+  syncThemeIcon();
+  themeBtn?.addEventListener('click', () => {
+    const dark = document.documentElement.classList.toggle('dark');
+    try {
+      localStorage.setItem('swb-theme', dark ? 'dark' : 'light');
+    } catch (e) {}
+    syncThemeIcon();
   });
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!navbar) return;
+      if (window.scrollY > 80) {
+        navbar.classList.add('nav-scrolled', 'bg-white/95', 'backdrop-blur-lg');
+      } else {
+        navbar.classList.remove('nav-scrolled', 'bg-white/95', 'backdrop-blur-lg');
+      }
+    },
+    { passive: true },
+  );
 
   btn?.addEventListener('click', () => {
     if (!menu || !btn) return;

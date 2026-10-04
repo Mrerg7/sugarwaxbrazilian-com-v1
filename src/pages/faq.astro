@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Tracking from '../components/Tracking.astro';
+import { SITE } from '../config/site';
+
+const faqs = [
+  { q: 'How do I buy sugarwaxbrazilian.com?', a: 'Use Buy Now ($4,995), Make an Offer, or Contact Agent on the homepage. We respond within 24 hours with Escrow.com instructions. Transfer typically completes in 24–72 hours via registrar push + auth code.' },
+  { q: 'Is the transaction secure?', a: 'Yes. Licensed escrow holds funds until you confirm domain control. SSL-secured process with written buyer protection. Never wire money directly to a seller.' },
+  { q: 'Why premium domains cost more than registration?', a: 'Registration fee (~$12) buys unclaimed names. Premium exact-match .coms like this are scarce one-of-one assets with built-in SEO, type-in traffic, and brand equity — priced on aftermarket demand, not reg-fee.' },
+  { q: 'What affects this domain’s valuation?', a: 'Exact-match keywords (“sugar wax Brazilian”), premium .com TLD, commercial intent in a $5B hair-removal market, memorability, and comparable beauty-domain sales. Full breakdown in our valuation guide.' },
+  { q: 'Can I pay in installments or via Dan/Afternic?', a: 'Ask your agent — escrow payment plans and marketplace-assisted closes can be arranged for qualified buyers. Mention your preference in the inquiry.' },
+  { q: 'How fast can I use the domain?', a: 'Same-day DNS control after escrow release in most cases. Full registrar transfer (60-day lock-free) completes within days.' },
+  { q: 'Do you offer logo or site handover?', a: 'Sale is domain-only unless otherwise agreed. The current landing page is a sales showcase, not included by default — ask if you want creative assets.' },
+];
+---
+
+<BaseLayout
+  title={`Domain FAQ — How to Buy ${SITE.domain} Safely | ${SITE.brand}`}
+  description={`How to buy ${SITE.domain} safely: escrow process, transfer timeline, valuation factors, and payment options. Premium domain for sale for $4,995.`}
+  canonicalPath="/faq/"
+>
+  <Nav />
+  <main id="main-content" class="bg-cream">
+    <div class="max-w-3xl mx-auto px-6 py-16">
+      <p class="section-label">BUYING GUIDE</p>
+      <h1 class="mt-2 text-4xl md:text-5xl font-semibold tracking-tight">How to buy {SITE.domain} — safely</h1>
+      <p class="mt-4 text-gray-600">
+        Everything about escrow, transfer, and pricing. Ready? <a href="/#acquire" class="text-rose font-semibold hover:underline">Make an offer — $4,995</a> ·
+        Related: <a href="/valuation-guide/" class="text-rose font-semibold hover:underline">valuation guide</a> ·
+        <a href="/contact/" class="text-rose font-semibold hover:underline">contact agent</a>
+      </p>
+      <div class="mt-8 grid gap-4">
+        {faqs.map((f) => (
+          <details class="bg-white border border-border rounded-2xl px-6 py-4">
+            <summary class="cursor-pointer min-h-[48px] flex items-center font-semibold text-lg">{f.q}</summary>
+            <p class="mt-2 text-gray-600">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+    <Footer />
+  </main>
+  <Tracking />
+</BaseLayout>

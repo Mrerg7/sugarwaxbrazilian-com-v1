@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Tracking from '../components/Tracking.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title={`Domain Valuation: Why ${SITE.domain} Is Worth $4,995 | ${SITE.brand}`}
+  description={`Valuation breakdown for ${SITE.domain}: exact-match SEO, .com premium, $5B hair-removal market, comparables, and revenue math. Premium investment domain for sale.`}
+  canonicalPath="/valuation-guide/"
+>
+  <Nav />
+  <main id="main-content" class="bg-cream">
+    <article class="max-w-3xl mx-auto px-6 py-16">
+      <p class="section-label">CONTENT MARKETING · VALUATION GUIDE</p>
+      <h1 class="mt-2 text-4xl md:text-5xl font-semibold tracking-tight">Valuation: why {SITE.domain} is priced at $4,995</h1>
+      <p class="mt-4 text-gray-600">
+        A buyer-grade breakdown — keywords, TLD, market tailwinds, comparables, and revenue potential.
+        <a href="/#acquire" class="text-rose font-semibold hover:underline">Acquire the domain</a> ·
+        <a href="/faq/" class="text-rose font-semibold hover:underline">Buying FAQ</a>
+      </p>
+
+      <h2 class="mt-10 text-2xl font-bold">1. Exact-match keywords with commercial intent</h2>
+      <p class="mt-3 text-gray-700">
+        “Sugar wax Brazilian” is the precise phrase high-intent clients search when choosing natural Brazilian hair
+        removal. Exact-match domains earn instant topical authority, higher click-through on “buy [service] domains”
+        style queries, and memorable word-of-mouth. Long-tail coverage includes: premium sugaring domains, Brazilian
+        waxing business names, natural hair-removal brand domains.
+      </p>
+
+      <h2 class="mt-8 text-2xl font-bold">2. Premium .com = trust + type-in traffic</h2>
+      <p class="mt-3 text-gray-700">
+        .com remains the gold standard for US beauty consumers — higher trust, easier recall, and direct-navigation
+        traffic vs. .co/.beauty alternatives. Public aftermarket data consistently shows .com trading at 2–5× weaker
+        TLDs in the same niche.
+      </p>
+
+      <h2 class="mt-8 text-2xl font-bold">3. Market tailwinds: ~$5B US hair removal</h2>
+      <p class="mt-3 text-gray-700">
+        Brazilian waxing and sugaring are recurring, high-margin services (~$75/visit). At 4–6 services/day, 5
+        days/week, a single technician can gross $75,000–$112,500+/year before packages, memberships, and retail —
+        so a $4,995 one-time brand asset can pay back in weeks of booked calendars.
+      </p>
+
+      <h2 class="mt-8 text-2xl font-bold">4. Comparable positioning</h2>
+      <ul class="mt-3 list-disc pl-6 text-gray-700 space-y-1">
+        <li>Niche exact-match beauty .coms: $5,000–$9,000 range</li>
+        <li>Weaker-TLD equivalents (.co/.net): ~$2,500–$3,500</li>
+        <li><strong>This asset at $4,995:</strong> below comparable average with stronger keywords</li>
+      </ul>
+
+      <h2 class="mt-8 text-2xl font-bold">5. What to verify before you buy any premium domain</h2>
+      <ul class="mt-3 list-disc pl-6 text-gray-700 space-y-1">
+        <li>Clean history (Archive.org, blocklists, trademarks — USPTO TESS search)</li>
+        <li>Registrar + 60-day transfer lock status</li>
+        <li>Escrow-only payment with written transfer milestones</li>
+        <li>Post-purchase: 301 plan, Google Search Console change-of-address if migrating</li>
+      </ul>
+
+      <div class="mt-10 bg-white border border-border rounded-3xl p-8 text-center">
+        <p class="font-bold text-xl">Own the most searchable name in Brazilian sugar waxing.</p>
+        <p class="mt-1 text-gray-600 text-sm">Secure escrow · 24–72h transfer · Offers considered</p>
+        <a href="/#acquire" data-track="cta-valuation-buy" class="mt-5 inline-flex min-h-[48px] items-center justify-center px-10 bg-rose-dark text-white font-bold rounded-3xl">Buy Now — $4,995</a>
+        <p class="mt-3 text-sm"><a href="/contact/" class="text-rose font-semibold hover:underline">Questions? Contact the agent</a></p>
+      </div>
+    </article>
+    <Footer />
+  </main>
+  <Tracking />
+</BaseLayout>

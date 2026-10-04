@@ -1,0 +1,68 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
+
+const personas = (await getCollection('buyer-personas')).sort((a, b) => a.data.order - b.data.order);
+const filters = ['All', 'Salon', 'Mobile', 'Training', 'Product', 'Platform', 'Franchise'];
+---
+
+<section id="portfolio" class="max-w-screen-xl mx-auto px-6 py-16 reveal" aria-labelledby="portfolio-heading">
+  <div class="text-center mb-8">
+    <div class="section-label">PORTFOLIO FILTER · SALON / MOBILE / TRAINING / PRODUCT</div>
+    <h2 id="portfolio-heading" class="text-4xl md:text-5xl tracking-tighter font-semibold mt-3">
+      One domain, six revenue models
+    </h2>
+    <p class="mt-4 text-gray-600 max-w-xl mx-auto">
+      Filter by business model to see how <strong>sugarwaxbrazilian.com</strong> positions each venture. Part of our
+      <a href="/valuation-guide/" class="text-rose font-semibold hover:underline">investment-domain portfolio strategy</a>.
+    </p>
+  </div>
+  <div class="flex flex-wrap justify-center gap-2 mb-8" role="tablist" aria-label="Filter use cases">
+    {filters.map((f, i) => (
+      <button
+        type="button"
+        data-filter={f}
+        role="tab"
+        aria-selected={i === 0 ? 'true' : 'false'}
+        class={`filter-chip px-5 min-h-[48px] rounded-full border text-sm font-semibold transition-colors ${i === 0 ? 'bg-rose-dark text-white border-rose-dark' : 'border-border hover:border-rose text-gray-700'}`}
+      >
+        {f}
+      </button>
+    ))}
+  </div>
+  <div id="portfolio-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {personas.map(({ data }) => (
+      <article
+        data-category={data.title}
+        class="portfolio-card bg-white border border-border rounded-3xl p-7 value-card"
+      >
+        <div class="text-rose mb-4">
+          <Icon name={data.icon} class="w-7 h-7" />
+        </div>
+        <h3 class="font-semibold text-xl tracking-tight">{data.title}</h3>
+        <p class="mt-3 text-sm text-gray-600">{data.description}</p>
+        <div class="mt-5 text-xs font-medium text-rose">{data.highlight}</div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<script>
+  const chips = Array.from(document.querySelectorAll('.filter-chip'));
+  const cards = Array.from(document.querySelectorAll('.portfolio-card'));
+  function applyFilter(f) {
+    chips.forEach((c) => {
+      const active = c.getAttribute('data-filter') === f;
+      c.setAttribute('aria-selected', String(active));
+      c.classList.toggle('bg-rose-dark', active);
+      c.classList.toggle('text-white', active);
+      c.classList.toggle('border-rose-dark', active);
+    });
+    cards.forEach((card) => {
+      const title = (card.getAttribute('data-category') || '').toLowerCase();
+      const show = f === 'All' || title.includes(f.toLowerCase());
+      card.classList.toggle('hidden', !show);
+    });
+  }
+  chips.forEach((c) => c.addEventListener('click', () => applyFilter(c.getAttribute('data-filter') || 'All')));
+</script>

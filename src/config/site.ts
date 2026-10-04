@@ -1,9 +1,12 @@
 export const SITE = {
   name: 'SugarWaxBrazilian.com',
   domain: 'sugarwaxbrazilian.com',
-  title: 'SugarWaxBrazilian.com • Premium Domain for Sale | Brazilian Sugar Waxing',
+  brand: 'SugarWaxBrazilian',
+  title: 'sugarwaxbrazilian.com | Premium Domain for Sale | SugarWaxBrazilian',
   description:
-    'Own SugarWaxBrazilian.com — the SEO-superior domain for professional Brazilian sugar waxing. Keyword-rich, brandable, and perfectly positioned for the natural hair removal market.',
+    'Buy sugarwaxbrazilian.com for $4,995 — SEO-superior premium domain for Brazilian sugar waxing. Secure escrow, fast transfer. Make an offer or inquire now.',
+  keywords:
+    'buy sugarwaxbrazilian domain, sugarwaxbrazilian.com for sale, premium domain names, Brazilian sugar waxing domain, sugaring salon domain, investment domains',
   url: 'https://sugarwaxbrazilian.com',
   email: 'sales@desertrich.com',
   locale: 'en_US',

@@ -1,0 +1,84 @@
+<div
+  id="exit-intent"
+  class="hidden fixed inset-0 z-[90] items-center justify-center p-4 bg-black/60"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="exit-title"
+>
+  <div class="bg-white rounded-3xl max-w-md w-full p-8 relative">
+    <button id="exit-close" class="absolute top-3 right-3 w-12 h-12 flex items-center justify-center rounded-xl text-gray-500 hover:text-rose" aria-label="Close offer">✕</button>
+    <p class="text-xs font-bold tracking-[2px] text-rose">BEFORE YOU GO</p>
+    <h3 id="exit-title" class="mt-2 text-2xl font-bold tracking-tight">Get the buyer’s valuation sheet</h3>
+    <p class="mt-2 text-gray-600 text-sm">Comparable sales, SEO checklist, and escrow steps for <strong>sugarwaxbrazilian.com</strong> — free, no spam.</p>
+    <form id="exit-form" class="mt-5" novalidate>
+      <label class="block text-left">
+        <span class="text-sm font-semibold">Email *</span>
+        <input name="email" type="email" required placeholder="you@company.com" class="mt-1 w-full min-h-[48px] rounded-2xl border border-border bg-cream px-4 text-base" />
+      </label>
+      <button type="submit" data-track="cta-exit-capture" class="mt-4 w-full min-h-[48px] bg-rose-dark text-white font-bold rounded-2xl">Send Me the Sheet</button>
+      <p id="exit-status" class="mt-2 text-sm text-center" role="status" aria-live="polite"></p>
+    </form>
+    <p class="mt-3 text-xs text-gray-500 text-center">Or <a href="#acquire" id="exit-acquire" class="text-rose font-semibold hover:underline">skip to Buy Now — $4,995</a></p>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById('exit-intent');
+  const closeBtn = document.getElementById('exit-close');
+  const form = document.getElementById('exit-form');
+  const status = document.getElementById('exit-status');
+  let shown = false;
+  try {
+    shown = localStorage.getItem('swb-exit') === '1';
+  } catch (e) {}
+
+  function open() {
+    if (shown || !modal) return;
+    shown = true;
+    try {
+      localStorage.setItem('swb-exit', '1');
+    } catch (e) {}
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+  function hide() {
+    modal?.classList.add('hidden');
+    modal?.classList.remove('flex');
+  }
+  closeBtn?.addEventListener('click', hide);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) hide();
+  });
+  document.getElementById('exit-acquire')?.addEventListener('click', hide);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') hide();
+  });
+
+  // Desktop exit-intent + mobile timed fallback (once per visitor)
+  document.addEventListener('mouseout', (e) => {
+    if (!e.relatedTarget && e.clientY <= 0) open();
+  });
+  setTimeout(() => {
+    if (document.querySelectorAll('main').length && window.scrollY < 200) open();
+  }, 45000);
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form || !status) return;
+    const email = String(new FormData(form).get('email') || '');
+    status.textContent = 'Sending…';
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: 'Valuation Sheet Request', email, type: 'agent', amount: 0, message: 'Please send the buyer valuation sheet for sugarwaxbrazilian.com.' }),
+      });
+      const out = await res.json();
+      if (!res.ok || !out.ok) throw new Error(out.error || 'Failed.');
+      status.textContent = 'Sent ✓ — check your inbox, then secure the domain below.';
+      if (window.cfTrack) window.cfTrack('exit-capture', {});
+    } catch (err) {
+      status.textContent = err instanceof Error ? err.message : 'Failed. Please try again.';
+    }
+  });
+</script>

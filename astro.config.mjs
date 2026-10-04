@@ -10,6 +10,16 @@ export default defineConfig({
     tailwind({
       applyBaseStyles: false,
     }),
-    sitemap(),
+    sitemap({
+      filter: (page) => !page.includes('/404'),
+      changefreq: 'weekly',
+      priority: 0.9,
+      lastmod: new Date(),
+    }),
   ],
+  vite: {
+    build: {
+      cssMinify: true,
+    },
+  },
 });

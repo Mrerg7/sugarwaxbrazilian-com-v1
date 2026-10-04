@@ -3,12 +3,46 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
   body {
     @apply bg-cream text-gray-800 overflow-x-hidden font-sans antialiased;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .dark body {
+    background: #14090c;
+    color: #f3e9e4;
+  }
+  :focus-visible {
+    outline: 3px solid #b76e79;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  img {
+    height: auto;
+    max-width: 100%;
   }
 }
 
 @layer components {
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    background: #6b3540;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 0 0 12px 0;
+    font-weight: 700;
+  }
+  .skip-link:focus {
+    left: 0;
+  }
+
   .font-display {
     font-family: Georgia, 'Times New Roman', serif;
     font-weight: 700;
@@ -16,7 +50,10 @@
   }
 
   .premium-gradient {
-    background: linear-gradient(135deg, #FDF8F4 0%, #F9F5F0 100%);
+    background: linear-gradient(135deg, #fdf8f4 0%, #f9f5f0 100%);
+  }
+  .dark .premium-gradient {
+    background: linear-gradient(135deg, #1a0f12 0%, #241114 100%);
   }
 
   .value-card {
@@ -34,10 +71,16 @@
 
   .btn-primary {
     @apply bg-rose-dark hover:bg-[#5A2E36] text-white transition-all;
+    min-height: 48px;
   }
 
   .btn-primary:hover {
     transform: translateY(-2px);
+  }
+
+  .btn-touch {
+    min-height: 48px;
+    min-width: 48px;
   }
 
   .nav-scrolled {
@@ -63,5 +106,61 @@
     height: 3px;
     background: linear-gradient(to right, #7a4048, #d4a5a5);
     border-radius: 3px;
+  }
+
+  /* Scroll reveal (progressive enhancement; no-JS still shows content) */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s ease;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Dark mode surfaces */
+  .dark .bg-white {
+    background-color: #221114 !important;
+  }
+  .dark .bg-cream {
+    background-color: #14090c !important;
+  }
+  .dark .text-gray-800,
+  .dark .text-gray-700 {
+    color: #f3e9e4 !important;
+  }
+  .dark .text-gray-600,
+  .dark .text-gray-500 {
+    color: #cdb9b3 !important;
+  }
+  .dark .border-border {
+    border-color: #3d2228 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .value-card:hover,
+  .btn-primary:hover {
+    transform: none;
+  }
+}
+
+@media print {
+  nav,
+  #exit-intent,
+  #sticky-cta,
+  #theme-toggle {
+    display: none !important;
   }
 }

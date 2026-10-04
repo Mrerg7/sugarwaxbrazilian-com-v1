@@ -1,0 +1,53 @@
+---
+const faqs = [
+  {
+    q: 'How do I buy sugarwaxbrazilian.com?',
+    a: 'Choose Buy Now ($4,995), submit a Make Offer proposal, or Contact Agent above. We reply within 24 hours with secure escrow instructions (Escrow.com) and registrar transfer steps. Most transfers complete in 24–72 hours.',
+  },
+  {
+    q: 'Is the transfer secure?',
+    a: 'Yes. Funds are held by a licensed escrow provider and released only after you confirm full domain control. Every step is SSL-secured with written buyer protection — never wire funds directly.',
+  },
+  {
+    q: 'Why is this domain valuable for SEO?',
+    a: 'It is an exact-match .com for “sugar wax Brazilian” — a high-intent commercial query in natural hair removal. You get instant topical authority, memorable branding, and type-in traffic potential that a made-up name cannot match.',
+  },
+  {
+    q: 'Do you consider offers below $4,995?',
+    a: 'Yes, serious offers are considered. Use the Make an Offer tier with your best price and timeline. Qualified buyers always get a response.',
+  },
+  {
+    q: 'What can I build on this domain?',
+    a: 'A specialized sugar-wax salon, mobile/concierge service, training academy, natural product line, booking marketplace, or a national franchise brand. See use cases below — all benefit from the built-in search intent.',
+  },
+  {
+    q: 'What are the ongoing costs?',
+    a: 'Standard .com renewal (~$12–20/year at any registrar) plus optional privacy. No lease fees, no revenue share — full ownership transfers to you via escrow.',
+  },
+];
+---
+
+<section id="faq" class="max-w-screen-xl mx-auto px-6 py-16 reveal" aria-labelledby="faq-heading">
+  <div class="text-center mb-10">
+    <div class="section-label">DOMAIN VALUATION GUIDES · MARKET TRENDS</div>
+    <h2 id="faq-heading" class="text-4xl md:text-5xl tracking-tighter font-semibold mt-3">
+      Buyer questions, answered
+    </h2>
+    <p class="mt-4 text-gray-600 max-w-xl mx-auto">
+      Everything about pricing, escrow, transfer, and SEO value. Deeper analysis:
+      <a href="/valuation-guide/" class="text-rose font-semibold hover:underline">domain valuation guide</a> ·
+      <a href="/faq/" class="text-rose font-semibold hover:underline">full FAQ</a>
+    </p>
+  </div>
+  <div class="max-w-3xl mx-auto grid gap-4">
+    {faqs.map((f) => (
+      <details class="group bg-white border border-border rounded-2xl px-6 py-4 open:shadow-sm">
+        <summary class="cursor-pointer min-h-[48px] flex items-center justify-between gap-4 font-semibold text-lg list-none">
+          {f.q}
+          <span class="text-rose text-2xl leading-none group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
+        </summary>
+        <p class="mt-2 text-gray-600 pb-2">{f.a}</p>
+      </details>
+    ))}
+  </div>
+</section>

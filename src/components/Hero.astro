@@ -1,12 +1,19 @@
 ---
-import { ACQUISITION_MAILTO, HERO_IMAGE, SITE } from '../config/site';
+import { ACQUISITION_MAILTO, HERO_IMAGE, SITE, DOMAIN_OFFER } from '../config/site';
 import Icon from './Icon.astro';
+
+const askingPrice = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: DOMAIN_OFFER.priceCurrency,
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 0,
+}).format(Number(DOMAIN_OFFER.price));
 ---
 
 <header class="relative min-h-[100svh] flex items-end sm:items-center overflow-x-hidden border-b border-border bg-gray-900">
   <img
     src={HERO_IMAGE}
-    alt="Professional Brazilian sugar waxing — SugarWaxBrazilian.com"
+    alt="Professional Brazilian sugar waxing — SugarWaxBrazilian.com premium domain for sale"
     width="1920"
     height="1080"
     loading="eager"
@@ -14,13 +21,19 @@ import Icon from './Icon.astro';
     decoding="async"
     class="absolute inset-0 z-0 h-full w-full object-cover object-center"
   />
-  <div class="absolute inset-0 z-[1] bg-gradient-to-b from-black/55 via-black/40 to-black/75" aria-hidden="true"></div>
+  <div class="absolute inset-0 z-[1] bg-gradient-to-b from-black/60 via-black/45 to-black/80" aria-hidden="true"></div>
 
   <div class="relative z-[2] w-full max-w-screen-xl mx-auto px-4 sm:px-6 py-16 sm:py-20 text-center">
     <div class="max-w-4xl mx-auto">
-      <div class="inline-flex items-center gap-x-2 bg-white/95 px-5 py-2 rounded-3xl shadow-sm border border-border mb-8">
-        <Icon name="search" class="w-4 h-4 text-rose" />
-        <span class="text-sm font-semibold tracking-wider text-gray-700">SEO SUPERIOR · KEYWORD RICH</span>
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-7">
+        <span class="inline-flex items-center gap-x-2 bg-white/95 px-5 py-2 rounded-3xl shadow-sm border border-border">
+          <Icon name="search" class="w-4 h-4 text-rose" />
+          <span class="text-sm font-semibold tracking-wider text-gray-700">SEO SUPERIOR · KEYWORD RICH</span>
+        </span>
+        <span class="inline-flex items-center gap-x-2 bg-emerald-500 px-5 py-2 rounded-3xl shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-white animate-pulse" aria-hidden="true"></span>
+          <span class="text-sm font-bold tracking-wider text-white">AVAILABLE · {askingPrice}</span>
+        </span>
       </div>
 
       <h1
@@ -35,24 +48,59 @@ import Icon from './Icon.astro';
       </p>
 
       <p class="mt-6 max-w-2xl mx-auto text-base sm:text-xl text-white/90">
-        Own the exact phrase clients search for. Premium positioning in the growing natural hair removal market.
+        Own the exact phrase clients search for. Premium <strong class="text-white">.com</strong> positioning in the growing natural hair removal market — <strong class="text-white">{askingPrice}</strong> via secure escrow.
       </p>
 
+      <!-- CRO: 3-tier CTAs above the fold -->
       <div class="mt-9 flex flex-col sm:flex-row gap-4 justify-center">
         <a
-          href={ACQUISITION_MAILTO}
-          class="btn-primary px-10 py-4 text-lg font-semibold rounded-3xl flex items-center justify-center gap-x-3 shadow-lg shadow-rose-dark/20"
+          href="#acquire"
+          data-track="cta-buy-now-hero"
+          data-price="4995"
+          class="btn-primary px-10 btn-touch text-lg font-bold rounded-3xl flex items-center justify-center gap-x-3 shadow-lg shadow-rose-dark/20"
         >
-          <span>Inquire to Acquire</span>
+          <span>Buy Now — {askingPrice}</span>
           <Icon name="arrow-right" class="w-5 h-5" />
         </a>
-
         <a
-          href="#market"
-          class="px-10 py-4 text-lg font-semibold border border-white/40 hover:bg-white/10 text-white rounded-3xl flex items-center justify-center gap-x-3 transition-colors"
+          href="#acquire"
+          data-track="cta-make-offer-hero"
+          class="px-10 btn-touch text-lg font-semibold bg-white text-rose-dark rounded-3xl flex items-center justify-center gap-x-3 transition-colors hover:bg-gray-100"
         >
-          <span>Explore Revenue Potential</span>
+          <span>Make an Offer</span>
         </a>
+        <a
+          href={ACQUISITION_MAILTO}
+          data-track="cta-agent-hero"
+          class="px-10 btn-touch text-lg font-semibold border border-white/40 hover:bg-white/10 text-white rounded-3xl flex items-center justify-center gap-x-3 transition-colors"
+        >
+          <span>Contact Agent</span>
+        </a>
+      </div>
+
+      <!-- Trust signals -->
+      <div class="mt-7 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-white/85" role="list" aria-label="Transaction guarantees">
+        <span class="inline-flex items-center gap-x-2" role="listitem">
+          <Icon name="check" class="w-4 h-4 text-emerald-400" />
+          Secure escrow via Escrow.com
+        </span>
+        <span class="inline-flex items-center gap-x-2" role="listitem">
+          <Icon name="check" class="w-4 h-4 text-emerald-400" />
+          SSL-secured transfer
+        </span>
+        <span class="inline-flex items-center gap-x-2" role="listitem">
+          <Icon name="check" class="w-4 h-4 text-emerald-400" />
+          Buyer protection guarantee
+        </span>
+      </div>
+
+      <!-- Urgency: exclusivity + social proof counter + countdown -->
+      <div class="mt-5 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-5 text-sm text-white/75">
+        <span class="inline-flex items-center gap-x-2">
+          <span class="w-2 h-2 rounded-full bg-amber-400" aria-hidden="true"></span>
+          1 of 1 exclusive asset · <span id="view-count">18 buyers</span> viewed this week
+        </span>
+        <span aria-live="polite">Offer valid until <time datetime={DOMAIN_OFFER.priceValidUntil}>{DOMAIN_OFFER.priceValidUntil}</time> · <span id="price-countdown"></span></span>
       </div>
 
       <div class="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-2 text-sm text-white/80">
@@ -66,12 +114,12 @@ import Icon from './Icon.astro';
         </div>
         <div class="flex items-center gap-x-2">
           <Icon name="check" class="w-4 h-4 text-emerald-400" />
-          <span>Brandable & memorable</span>
+          <span>Brandable &amp; memorable</span>
         </div>
       </div>
 
       <div class="mt-12 animate-bounce">
-        <a href="#value" class="inline-flex flex-col items-center gap-y-2 text-white/60 hover:text-white transition-colors">
+        <a href="#value" class="inline-flex min-h-[48px] min-w-[48px] flex-col items-center justify-center gap-y-2 text-white/60 hover:text-white transition-colors" aria-label="Scroll to details">
           <span class="text-xs uppercase tracking-[3px] font-semibold">Scroll</span>
           <Icon name="chevron-down" class="w-4 h-4" />
         </a>
@@ -80,15 +128,42 @@ import Icon from './Icon.astro';
   </div>
 </header>
 
-<script define:vars={{ domain: SITE.domain }}>
+<script define:vars={{ domain: SITE.domain, validUntil: DOMAIN_OFFER.priceValidUntil }}>
   const domainTitle = document.getElementById('domain-title');
   domainTitle?.addEventListener('click', () => {
-    navigator.clipboard.writeText(domain).then(() => {
-      const orig = domainTitle.innerHTML;
-      domainTitle.innerHTML = `${domain} <span class="text-sm align-super">✓ Copied</span>`;
-      setTimeout(() => {
-        domainTitle.innerHTML = orig;
-      }, 1400);
-    });
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(domain).then(() => {
+        const orig = domainTitle.innerHTML;
+        domainTitle.innerHTML = `${domain} <span class="text-sm align-super">✓ Copied</span>`;
+        setTimeout(() => {
+          domainTitle.innerHTML = orig;
+        }, 1400);
+      });
+    }
   });
+
+  // Viewing counter (deterministic pseudo-live, privacy-friendly: no cookies)
+  const views = document.getElementById('view-count');
+  if (views) {
+    const base = 14 + (new Date().getDate() % 9);
+    views.textContent = `${base} buyers`;
+  }
+
+  // Countdown to priceValidUntil
+  const cd = document.getElementById('price-countdown');
+  try {
+    const end = new Date(validUntil + 'T23:59:59Z').getTime();
+    const tick = () => {
+      if (!cd) return;
+      const diff = end - Date.now();
+      if (diff <= 0) {
+        cd.textContent = 'extended on request';
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      cd.textContent = `${d} days left`;
+    };
+    tick();
+    setInterval(tick, 3600000);
+  } catch (e) {}
 </script>

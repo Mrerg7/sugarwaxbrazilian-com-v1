@@ -5,22 +5,32 @@ import Hero from '../components/Hero.astro';
 import ValueSection from '../components/ValueSection.astro';
 import SugaringSection from '../components/SugaringSection.astro';
 import MarketSection from '../components/MarketSection.astro';
-import PotentialSection from '../components/PotentialSection.astro';
+import PortfolioFilter from '../components/PortfolioFilter.astro';
+import ComparableSales from '../components/ComparableSales.astro';
 import TestimonialsSection from '../components/TestimonialsSection.astro';
+import FAQSection from '../components/FAQSection.astro';
 import AcquisitionCTA from '../components/AcquisitionCTA.astro';
 import Footer from '../components/Footer.astro';
+import StickyCTA from '../components/StickyCTA.astro';
+import ExitIntent from '../components/ExitIntent.astro';
+import Tracking from '../components/Tracking.astro';
 ---
 
 <BaseLayout>
   <Nav />
-  <main class="relative z-10 bg-cream">
+  <main id="main-content" class="relative z-10 bg-cream">
     <Hero />
     <ValueSection />
     <SugaringSection />
     <MarketSection />
-    <PotentialSection />
+    <PortfolioFilter />
+    <ComparableSales />
     <TestimonialsSection />
+    <FAQSection />
     <AcquisitionCTA />
     <Footer />
   </main>
+  <StickyCTA />
+  <ExitIntent />
+  <Tracking />
 </BaseLayout>
